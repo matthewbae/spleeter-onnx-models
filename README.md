@@ -1,4 +1,48 @@
-# spleeter-4stems-onnx
+# Spleeter ONNX model packs
+
+This repository publishes reproducible, checksum-pinned Spleeter ONNX model
+packs for offline applications. The original four-stem conversion remains
+documented below. Release `spleeter-5stems-onnx-v1` adds drums, bass, piano,
+other, and vocals from Deezer's official 5-stem checkpoint.
+
+## Five-stem piano pack
+
+The five release assets expose each U-Net's **pre-softmax logits** with a fixed
+float32 `[1, 2, 512, 1024]` `x`/`y` contract. This matters: Spleeter normalizes
+all five outputs with one joint softmax. A memory-constrained client can run the
+five graphs sequentially and reproduce that softmax after all logits are
+available, without holding five inference sessions at once.
+
+The five FP16-weight graphs total 98,311,836 bytes. Exact file hashes are in
+[`5STEMS_CHECKSUMS.txt`](5STEMS_CHECKSUMS.txt). They were exported from the
+official, byte-for-byte Spleeter v1.4.0 `5stems.tar.gz` archive (182,803,368
+bytes; SHA-256
+`25a1e87eb5f75cc72a4d2d5467a0a50ac75f05611f877c278793742513cc7218`),
+using TensorFlow 2.16.2, tf2onnx 1.16.1, ONNX 1.17.0, and
+onnxconverter-common 1.14.0.
+
+On deterministic tensors, the release graphs produced finite logits, the joint
+softmax summed to 1 within 1.2e-7, and the final power-2 ratio masks differed
+from the TensorFlow checkpoint by mean absolute error 3.02e-5 (99th percentile
+6.64e-4). The largest isolated error was 0.0109.
+
+Rebuild them with Python 3.12:
+
+```bash
+python3.12 -m venv .venv312
+.venv312/bin/pip install -r requirements-5stems.txt
+curl -LO https://github.com/deezer/spleeter/releases/download/v1.4.0/5stems.tar.gz
+mkdir -p convert/5stems-source convert/5stems-output
+tar xzf 5stems.tar.gz -C convert/5stems-source
+cd convert
+../.venv312/bin/python export_5stems_logits.py 5stems-source 5stems-output
+```
+
+The conversion code is Apache-2.0. The same Spleeter pretrained-weight licensing
+wording discussed in [`NOTICE`](NOTICE) applies to both packs; review it before
+commercial distribution.
+
+## Original four-stem project
 
 **Deezer's [Spleeter](https://github.com/deezer/spleeter) 4stems — drums, bass,
 vocals, other — as ONNX.** Plus the STFT/mask pipeline around the graphs, since

@@ -1,0 +1,5 @@
+6f9343d65b5d56ba27d4dc0d5df026304c4437802b90d60e615063e56c7d87fe  spleeter-5stem-drums-logits-fp16.onnx
+a06adb692990dd3bb9aabf1cf3068b93036d1f6ae1aba68dc59a2d2230fdc650  spleeter-5stem-bass-logits-fp16.onnx
+0c11f8124dc5dfe60229dd8c42c003d195aeae7830c8c7b598a84b29770e2d38  spleeter-5stem-piano-logits-fp16.onnx
+9638fb7dbc8a3bdcf28d68dd1a4c0bf57d5af339d434f9ccd53d6f0c0744b039  spleeter-5stem-other-logits-fp16.onnx
+26b640cfd7f782dbc4a6de0e1f85590ce86529d7c1bff78e4c0fc4551d4d97bd  spleeter-5stem-vocals-logits-fp16.onnx

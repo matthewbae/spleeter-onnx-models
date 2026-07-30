@@ -1,6 +1,9 @@
 spleeter-4stems-onnx
 Copyright 2026 Brendan Fitzpatrick
 
+Five-stem logit export and release metadata
+Copyright 2026 Matthew Bae
+
 This product includes software developed at Xiaomi Corporation
 (https://github.com/k2-fsa/sherpa-onnx), licensed under the Apache License,
 Version 2.0.
